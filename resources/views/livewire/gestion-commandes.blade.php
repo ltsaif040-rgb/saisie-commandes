@@ -8,7 +8,7 @@
 
     {{-- .prevent empêche le navigateur de recharger la page. --}}
     <form wire:submit.prevent="enregistrer" class="card card-body mb-4" novalidate>
-        <h2 class="h5 mb-3">Nouvelle commande</h2>
+        <h2 class="h5 mb-3">{{ $commandeId ? 'Modifier la commande' : 'Nouvelle commande' }}</h2>
 
         <div class="row g-3">
             {{-- .defer : la valeur est envoyée seulement à l'enregistrement. --}}
@@ -50,7 +50,53 @@
                 </strong>
             </div>
 
-            <button type="submit" class="btn btn-primary">Enregistrer</button>
+            <div>
+                @if ($commandeId)
+                    <button type="button" wire:click="annuler" class="btn btn-outline-secondary">Annuler</button>
+                @endif
+                <button type="submit" class="btn btn-primary">Enregistrer</button>
+            </div>
         </div>
     </form>
+
+    <h2 class="h5 mb-3">Commandes</h2>
+
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>Client</th>
+                    <th>Départ</th>
+                    <th>Livraison</th>
+                    <th class="text-end">Distance</th>
+                    <th class="text-end">Prix</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @forelse ($commandes as $commande)
+                    {{-- wire:key aide Livewire à reconnaître chaque ligne. --}}
+                    <tr wire:key="commande-{{ $commande->id }}">
+                        <td>{{ $commande->nom_client }}</td>
+                        <td>{{ $commande->adresse_depart }}</td>
+                        <td>{{ $commande->adresse_livraison }}</td>
+                        <td class="text-end text-nowrap">{{ number_format($commande->distance_km, 2, ',', ' ') }} km</td>
+                        <td class="text-end text-nowrap">{{ number_format($commande->prix, 2, ',', ' ') }} €</td>
+                        <td class="text-end text-nowrap">
+                            <button type="button" wire:click="modifier({{ $commande->id }})"
+                                    class="btn btn-sm btn-outline-primary">Modifier</button>
+                            {{-- Si l'utilisateur refuse, on bloque le clic avant Livewire. --}}
+                            <button type="button" wire:click="supprimer({{ $commande->id }})"
+                                    onclick="confirm('Supprimer cette commande ?') || event.stopImmediatePropagation()"
+                                    class="btn btn-sm btn-outline-danger">Supprimer</button>
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="6" class="text-center text-muted">Aucune commande pour le moment.</td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
 </div>

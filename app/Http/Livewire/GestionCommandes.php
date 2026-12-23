@@ -15,6 +15,9 @@ class GestionCommandes extends Component
     public $adresse_livraison = '';
     public $distance_km = '';
 
+    // Vide pour une création, sinon l'id de la commande à modifier.
+    public $commandeId = null;
+
     protected $rules = [
         'nom_client' => 'required|string|max:255',
         'adresse_depart' => 'required|string|max:255',
@@ -53,14 +56,54 @@ class GestionCommandes extends Component
         // Le prix est recalculé ici, à partir de la distance validée.
         $donnees['prix'] = (new CalculateurPrix())->calculer($donnees['distance_km']);
 
-        Commande::create($donnees);
+        if ($this->commandeId) {
+            Commande::findOrFail($this->commandeId)->update($donnees);
+            session()->flash('message', 'Commande modifiée.');
+        } else {
+            Commande::create($donnees);
+            session()->flash('message', 'Commande enregistrée.');
+        }
 
         $this->reset();
-        session()->flash('message', 'Commande enregistrée.');
+    }
+
+    public function modifier($id)
+    {
+        $commande = Commande::findOrFail($id);
+
+        $this->commandeId = $commande->id;
+        $this->nom_client = $commande->nom_client;
+        $this->adresse_depart = $commande->adresse_depart;
+        $this->adresse_livraison = $commande->adresse_livraison;
+        $this->distance_km = $commande->distance_km;
+
+        // Efface les erreurs laissées par une saisie précédente.
+        $this->resetValidation();
+    }
+
+    public function annuler()
+    {
+        $this->reset();
+        $this->resetValidation();
+    }
+
+    public function supprimer($id)
+    {
+        Commande::findOrFail($id)->delete();
+
+        // Évite de garder dans le formulaire une commande qui n'existe plus.
+        if ($this->commandeId == $id) {
+            $this->annuler();
+        }
+
+        session()->flash('message', 'Commande supprimée.');
     }
 
     public function render()
     {
-        return view('livewire.gestion-commandes');
+        return view('livewire.gestion-commandes', [
+            // L'id augmente à chaque création : le plus grand est le plus récent.
+            'commandes' => Commande::latest('id')->get(),
+        ]);
     }
 }
