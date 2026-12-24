@@ -12,13 +12,13 @@ class DatabaseSeeder extends Seeder
     {
         $calculateur = new CalculateurPrix();
 
-        // Données entièrement fictives.
+        // Client, départ, livraison, distance en km (données inventées).
         $commandes = [
-            ['Boulangerie Martin', '12 rue des Lilas, Lyon', '4 place du Marché, Villeurbanne', 25],
-            ['Claire Dubois', '8 avenue de la Gare, Lille', '31 rue du Moulin, Roubaix', 12.5],
-            ['Garage Petit', '5 rue de la Forge, Nantes', '18 chemin des Vignes, Clisson', 33.33],
-            ['Hugo Bernard', '27 quai des Brumes, Bordeaux', '9 allée des Pins, Arcachon', 66.4],
-            ['Fleurs de Sophie', '3 rue des Roses, Toulouse', '14 rue Haute, Muret', 21.75],
+            ['Client 1', 'Adresse de départ 1', 'Adresse de livraison 1', 5],
+            ['Client 2', 'Adresse de départ 2', 'Adresse de livraison 2', 10],
+            ['Client 3', 'Adresse de départ 3', 'Adresse de livraison 3', 12.5],
+            ['Client 4', 'Adresse de départ 4', 'Adresse de livraison 4', 25],
+            ['Client 5', 'Adresse de départ 5', 'Adresse de livraison 5', 40],
         ];
 
         foreach ($commandes as [$client, $depart, $livraison, $distance]) {

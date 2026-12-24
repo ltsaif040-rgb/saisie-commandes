@@ -1,12 +1,10 @@
 # Saisie de commandes
 
-Mini-application de saisie de commandes de livraison, sur une seule page.
+Petite application pour saisir des commandes de livraison. Tout se passe sur une seule page.
 
-- Créer, afficher, modifier et supprimer une commande
-- Prix calculé automatiquement : distance × 2,10 €/km, arrondi à 2 décimales
-- Prix affiché pendant la saisie, puis recalculé côté serveur à l'enregistrement
+On peut créer, afficher, modifier et supprimer une commande. Le prix vaut distance × 2,10 €/km, arrondi à 2 décimales. Il s'affiche pendant la saisie et le serveur le recalcule à l'enregistrement.
 
-**Technologies :** Laravel 10, Livewire 2, Bootstrap 5 (CDN), SQLite.
+Fait avec Laravel 10, Livewire 2, Bootstrap 5 (par CDN) et SQLite.
 
 ## Prérequis
 
@@ -41,12 +39,12 @@ Puis ouvrir http://localhost:8000.
 php artisan test
 ```
 
-Les tests utilisent une base en mémoire : les commandes enregistrées ne sont pas modifiées.
+Ils tournent sur une base en mémoire, donc les commandes enregistrées ne bougent pas.
 
 ## Changer le tarif
 
-Le tarif au kilomètre se trouve dans `config/livraison.php`.
+Il est dans `config/livraison.php`.
 
 ## Sécurité
 
-Laravel 10 n'est plus maintenu et Composer le bloque par défaut. Comme cette version est imposée, `composer.json` autorise uniquement `laravel/framework` et `nesbot/carbon`. Le projet est prévu pour un usage local, pas pour une mise en ligne.
+Laravel 10 n'est plus maintenu et Composer le bloque par défaut. La version étant imposée pour cet exercice, j'ai ajouté une exception dans `composer.json` pour `laravel/framework` et `nesbot/carbon`. Il ne faut donc pas mettre le projet en ligne tel quel.

@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Commande extends Model
 {
-    // Seuls ces champs peuvent être remplis en une fois avec create() ou update().
+    // Les champs que create() et update() ont le droit de remplir.
     protected $fillable = [
         'nom_client',
         'adresse_depart',
@@ -17,7 +17,7 @@ class Commande extends Model
 
     protected $casts = [
         'distance_km' => 'float',
-        // Garde toujours 2 décimales, car c'est un montant en euros.
+        // C'est un montant en euros, on garde 2 décimales.
         'prix' => 'decimal:2',
     ];
 }

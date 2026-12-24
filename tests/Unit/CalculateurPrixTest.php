@@ -11,7 +11,7 @@ class CalculateurPrixTest extends TestCase
     {
         parent::setUp();
 
-        // Tarif fixé ici pour que les tests restent valables si la config change.
+        // On fixe le tarif, sinon les tests cassent dès qu'il change dans la config.
         config(['livraison.tarif_km' => 2.10]);
     }
 

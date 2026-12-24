@@ -4,7 +4,7 @@ namespace App\Http;
 
 use Illuminate\Foundation\Http\Kernel as HttpKernel;
 
-// Étapes traversées par chaque requête avant d'arriver au composant.
+// Chaque requête passe par ces étapes avant d'arriver au composant.
 class Kernel extends HttpKernel
 {
     protected $middleware = [
@@ -20,7 +20,7 @@ class Kernel extends HttpKernel
             \Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse::class,
             \Illuminate\Session\Middleware\StartSession::class,
             \Illuminate\View\Middleware\ShareErrorsFromSession::class,
-            // Protège les formulaires contre les requêtes venant d'un autre site.
+            // Bloque les formulaires envoyés depuis un autre site.
             \Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class,
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
         ],

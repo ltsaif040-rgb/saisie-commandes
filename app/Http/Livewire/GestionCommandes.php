@@ -8,21 +8,21 @@ use Livewire\Component;
 
 class GestionCommandes extends Component
 {
-    // Champs du formulaire, reliés à la page avec wire:model.
-    // Le prix n'en fait pas partie : le navigateur ne peut donc pas l'imposer.
+    // Les champs du formulaire. Je ne mets pas le prix ici, sinon
+    // on pourrait le modifier depuis le navigateur.
     public $nom_client = '';
     public $adresse_depart = '';
     public $adresse_livraison = '';
     public $distance_km = '';
 
-    // Vide pour une création, sinon l'id de la commande à modifier.
+    // Contient l'id de la commande qu'on modifie, ou null si on en crée une.
     public $commandeId = null;
 
     protected $rules = [
         'nom_client' => 'required|string|max:255',
         'adresse_depart' => 'required|string|max:255',
         'adresse_livraison' => 'required|string|max:255',
-        // 2 décimales maximum, comme dans la colonne de la base.
+        // La colonne en base a 2 décimales, donc on n'en accepte pas plus.
         'distance_km' => 'required|numeric|gt:0|decimal:0,2',
     ];
 
@@ -38,8 +38,7 @@ class GestionCommandes extends Component
         '*.max' => 'Ce champ ne doit pas dépasser 255 caractères.',
     ];
 
-    // Propriété calculée : disponible dans la vue avec $this->prix.
-    // Sert uniquement à l'affichage en direct.
+    // Donne $this->prix dans la vue, pour l'affichage pendant la saisie.
     public function getPrixProperty()
     {
         if (! is_numeric($this->distance_km) || $this->distance_km <= 0) {
@@ -53,7 +52,7 @@ class GestionCommandes extends Component
     {
         $donnees = $this->validate();
 
-        // Le prix est recalculé ici, à partir de la distance validée.
+        // On recalcule le prix ici avec la distance qui vient d'être validée.
         $donnees['prix'] = (new CalculateurPrix())->calculer($donnees['distance_km']);
 
         if ($this->commandeId) {
@@ -77,7 +76,7 @@ class GestionCommandes extends Component
         $this->adresse_livraison = $commande->adresse_livraison;
         $this->distance_km = $commande->distance_km;
 
-        // Efface les erreurs laissées par une saisie précédente.
+        // Sinon les erreurs de la saisie d'avant restent affichées.
         $this->resetValidation();
     }
 
@@ -91,7 +90,7 @@ class GestionCommandes extends Component
     {
         Commande::findOrFail($id)->delete();
 
-        // Évite de garder dans le formulaire une commande qui n'existe plus.
+        // Si cette commande était ouverte dans le formulaire, on le vide.
         if ($this->commandeId == $id) {
             $this->annuler();
         }
@@ -102,7 +101,7 @@ class GestionCommandes extends Component
     public function render()
     {
         return view('livewire.gestion-commandes', [
-            // L'id augmente à chaque création : le plus grand est le plus récent.
+            // Tri par id, car deux commandes peuvent avoir la même date de création.
             'commandes' => Commande::latest('id')->get(),
         ]);
     }

@@ -9,7 +9,7 @@
 </head>
 <body class="bg-light">
     <main class="container py-4">
-        {{-- Livewire affiche le composant ici. --}}
+        {{-- Le composant Livewire s'affiche ici. --}}
         {{ $slot }}
     </main>
 

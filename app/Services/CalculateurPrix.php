@@ -2,8 +2,8 @@
 
 namespace App\Services;
 
-// Le calcul est isolé ici pour que l'affichage en direct, l'enregistrement
-// et le seeder utilisent exactement la même règle.
+// Le formulaire et le seeder passent tous les deux par cette classe,
+// comme ça le calcul n'est écrit qu'une fois.
 class CalculateurPrix
 {
     public function calculer(float $distanceKm): float

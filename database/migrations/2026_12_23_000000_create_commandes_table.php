@@ -14,8 +14,8 @@ return new class extends Migration
             $table->string('adresse_depart');
             $table->string('adresse_livraison');
             $table->decimal('distance_km', 8, 2);
-            // Le prix est enregistré pour qu'un futur changement de tarif
-            // ne modifie pas les anciennes commandes.
+            // On stocke le prix, comme ça les anciennes commandes ne bougent pas
+            // si le tarif change.
             $table->decimal('prix', 10, 2);
             $table->timestamps();
         });

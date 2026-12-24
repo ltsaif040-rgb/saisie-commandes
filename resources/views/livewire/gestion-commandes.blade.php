@@ -1,4 +1,4 @@
-{{-- Livewire impose un seul élément racine. --}}
+{{-- Livewire veut une seule balise autour de tout le composant. --}}
 <div>
     <h1 class="h3 mb-4">Saisie de commandes</h1>
 
@@ -6,12 +6,12 @@
         <div class="alert alert-success" role="status">{{ session('message') }}</div>
     @endif
 
-    {{-- .prevent empêche le navigateur de recharger la page. --}}
+    {{-- .prevent évite de recharger la page à l'envoi. --}}
     <form wire:submit.prevent="enregistrer" class="card card-body mb-4" novalidate>
         <h2 class="h5 mb-3">{{ $commandeId ? 'Modifier la commande' : 'Nouvelle commande' }}</h2>
 
         <div class="row g-3">
-            {{-- .defer : la valeur est envoyée seulement à l'enregistrement. --}}
+            {{-- Avec .defer, la valeur part au serveur quand on enregistre. --}}
             <div class="col-md-6">
                 <label for="nom_client" class="form-label">Nom du client</label>
                 <input type="text" id="nom_client" wire:model.defer="nom_client"
@@ -19,7 +19,7 @@
                 @error('nom_client') <div class="invalid-feedback">{{ $message }}</div> @enderror
             </div>
 
-            {{-- Sans .defer : la valeur part pendant la saisie, pour le prix en direct. --}}
+            {{-- Pas de .defer ici, il faut la distance tout de suite pour afficher le prix. --}}
             <div class="col-md-6">
                 <label for="distance_km" class="form-label">Distance (km)</label>
                 <input type="number" id="distance_km" wire:model="distance_km" min="0.01" step="0.01"
@@ -75,7 +75,7 @@
             </thead>
             <tbody>
                 @forelse ($commandes as $commande)
-                    {{-- wire:key aide Livewire à reconnaître chaque ligne. --}}
+                    {{-- Sans wire:key, Livewire peut mélanger les lignes après une suppression. --}}
                     <tr wire:key="commande-{{ $commande->id }}">
                         <td>{{ $commande->nom_client }}</td>
                         <td>{{ $commande->adresse_depart }}</td>
@@ -85,7 +85,7 @@
                         <td class="text-end text-nowrap">
                             <button type="button" wire:click="modifier({{ $commande->id }})"
                                     class="btn btn-sm btn-outline-primary">Modifier</button>
-                            {{-- Si l'utilisateur refuse, on bloque le clic avant Livewire. --}}
+                            {{-- Si on clique sur Annuler, le clic n'arrive pas jusqu'à Livewire. --}}
                             <button type="button" wire:click="supprimer({{ $commande->id }})"
                                     onclick="confirm('Supprimer cette commande ?') || event.stopImmediatePropagation()"
                                     class="btn btn-sm btn-outline-danger">Supprimer</button>

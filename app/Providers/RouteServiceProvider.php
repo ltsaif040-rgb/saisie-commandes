@@ -5,7 +5,7 @@ namespace App\Providers;
 use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
 use Illuminate\Support\Facades\Route;
 
-// Charge les URL de l'application.
+// Charge le fichier routes/web.php.
 class RouteServiceProvider extends ServiceProvider
 {
     public function boot(): void

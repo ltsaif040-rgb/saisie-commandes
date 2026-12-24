@@ -10,7 +10,7 @@ use Tests\TestCase;
 
 class GestionCommandesTest extends TestCase
 {
-    // Chaque test démarre avec une base vide.
+    // Vide la base avant chaque test.
     use RefreshDatabase;
 
     protected function setUp(): void
@@ -51,7 +51,7 @@ class GestionCommandesTest extends TestCase
             ->call('enregistrer')
             ->assertHasNoErrors();
 
-        // Toujours une seule commande : elle a été modifiée, pas dupliquée.
+        // S'il y en a deux, c'est que la modification a créé un doublon.
         $this->assertDatabaseCount('commandes', 1);
         $this->assertDatabaseHas('commandes', [
             'id' => $commande->id,
@@ -83,7 +83,7 @@ class GestionCommandesTest extends TestCase
 
     private function verifierDistanceRefusee(string $distance): void
     {
-        // Les autres champs sont valides : seule la distance peut bloquer.
+        // Le reste est bien rempli, donc l'erreur vient forcément de la distance.
         Livewire::test(GestionCommandes::class)
             ->set('nom_client', 'Client Test')
             ->set('adresse_depart', '1 rue du Départ')
